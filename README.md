@@ -126,3 +126,21 @@ Anos intermediários por interpolação geométrica (0,769 % a.a.).
   primária direta; apenas a *razão* entre longevidades de infectados e sadios
   está ancorada na literatura.
 - Calibração qualitativa, por mínimos quadrados, sem intervalos de confiança.
+
+---
+
+## Citação
+
+@MISC{repositorio,
+ author  = {V. E. G. Barelli},
+ title   = {{ArboCAC-MT}: dados e c\'odigo do modelo {SEIR--SEI} para
+            co-circula\c{c}\~ao de dengue e chikungunya em {C}\'aceres/{MT}},
+ year    = {2026},
+ howpublished = {Reposit\'orio {GitHub}. Dispon\'ivel em
+                 \url{https://github.com/Leprechas/ArbovirusCaceresMT}
+                 Acesso em: XX/YY/ZZZZ}
+}
+
+ou
+
+BARELLI, Vitor Eduardo Girotto. ArboCAC-MT: dados e código do modelo SEIR–SEI para co-circulação de dengue e chikungunya em Cáceres/MT. [S. l.], 2026. 1 repositório GitHub. Disponível em: https://github.com/Leprechas/ArbovirusCaceresMT. Acesso em: X ago. ZZZZ.
