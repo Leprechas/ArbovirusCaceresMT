@@ -1,0 +1,88 @@
+% =====================================================================
+%  Figura 2 -- Diagrama compartimental do modelo SEIR-SEI
+%  Co-circulacao de dengue e chikungunya, Caceres/MT
+%
+%  Para inserir no artigo, copie APENAS o bloco tikzpicture e
+%  acrescente ao preambulo:
+%      \usepackage{tikz}
+%      \usetikzlibrary{arrows.meta, calc}
+% =====================================================================
+
+\documentclass[border=8pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, calc}
+
+\begin{document}
+
+\begin{tikzpicture}[
+  >={Stealth[length=2mm]},
+  cx/.style={draw, rounded corners=2pt, minimum width=1.05cm,
+             minimum height=0.78cm, font=\small, inner sep=1pt},
+  hum/.style={cx, fill=blue!7,    draw=blue!55},
+  vet/.style={cx, fill=orange!12, draw=orange!65},
+  fl/.style={->, thick, draw=black!70},
+  ac/.style={->, dashed, draw=black!45},
+  lb/.style={font=\scriptsize, inner sep=1.5pt},
+  lbm/.style={font=\scriptsize, inner sep=1pt}
+]
+
+% ---------------------------------------------- hospedeiro: dengue (y = 4)
+\node[hum] (SD) at (0,4)   {$S_D$};
+\node[hum] (ED) at (2.7,4) {$E_D$};
+\node[hum] (ID) at (5.4,4) {$I_D$};
+\node[hum] (RD) at (8.1,4) {$R_D$};
+\draw[fl] (SD) -- node[lb,above]{$\lambda_{HD}$} (ED);
+\draw[fl] (ED) -- node[lb,above]{$\sigma_{HD}$}  (ID);
+\draw[fl] (ID) -- node[lb,above]{$\gamma_D$}     (RD);
+
+% ---------------------------------------------- vetor: ramo dengue (y = 2)
+\node[vet] (EVD) at (5.4,2)  {$E_{VD}$};
+\node[vet] (IVD) at (8.1,2)  {$I_{VD}$};
+\draw[fl] (EVD) -- node[lb,above]{$\sigma_{VD}$} (IVD);
+
+% ---------------------------------------------- vetor: suscetivel (y = 0)
+\node[vet] (SV) at (2.0,0) {$S_V$};
+\node[lb] (rec) at (-0.5,0) {$\Lambda_V(t)$};
+\draw[fl] (rec) -- (SV);
+\draw[fl] (SV) -- node[lb,above left,pos=.6]{$\lambda_{VD}$} (EVD);
+
+% ---------------------------------------------- vetor: ramo chik (y = -2)
+\node[vet] (EVC) at (5.4,-2) {$E_{VC}$};
+\node[vet] (IVC) at (8.1,-2) {$I_{VC}$};
+\draw[fl] (SV) -- node[lb,below left,pos=.6]{$\lambda_{VC}$} (EVC);
+\draw[fl] (EVC) -- node[lb,below]{$\sigma_{VC}$} (IVC);
+
+% ---------------------------------------------- hospedeiro: chik (y = -4)
+\node[hum] (SC) at (0,-4)   {$S_C$};
+\node[hum] (EC) at (2.7,-4) {$E_C$};
+\node[hum] (IC) at (5.4,-4) {$I_C$};
+\node[hum] (RC) at (8.1,-4) {$R_C$};
+\draw[fl] (SC) -- node[lb,below]{$\lambda_{HC}$} (EC);
+\draw[fl] (EC) -- node[lb,below]{$\sigma_{HC}$}  (IC);
+\draw[fl] (IC) -- node[lb,below]{$\gamma_C$}     (RC);
+
+% ---------------------------------------------- mortalidade do vetor
+% saidas em diagonal, para nao colidir com as setas de transicao nem
+% com o recrutamento
+\draw[fl] (SV.south)      -- ++(0,-0.6)     node[lbm,below]{$\mu_V$};
+\draw[fl] (EVD.north east) -- ++(0.45,0.45) node[lbm,above right,inner sep=0pt]{$\mu_{VI}$};
+\draw[fl] (IVD.north east) -- ++(0.45,0.45) node[lbm,above right,inner sep=0pt]{$\mu_{VI}$};
+\draw[fl] (EVC.south east) -- ++(0.45,-0.45) node[lbm,below right,inner sep=0pt]{$\mu_{VI}$};
+\draw[fl] (IVC.south east) -- ++(0.45,-0.45) node[lbm,below right,inner sep=0pt]{$\mu_{VI}$};
+
+% ---------------------------------------------- acoplamento hospedeiro -> vetor
+% verticais, sem cruzar nenhuma caixa
+\draw[ac] (ID.south) -- (EVD.north);
+\draw[ac] (IC.north) -- (EVC.south);
+
+% ---------------------------------------------- acoplamento vetor -> hospedeiro
+% contorno externo, acima e abaixo das fileiras humanas
+\draw[ac] (IVD.east) -- ++(1.5,0) |- (0,5.5) -- (SD.north);
+\draw[ac] (IVC.east) -- ++(1.5,0) |- (0,-5.5) -- (SC.south);
+
+\end{tikzpicture}
+
+\end{document}
