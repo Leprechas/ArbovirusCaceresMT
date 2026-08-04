@@ -42,7 +42,6 @@ Resultados: R₀ de 1,91 (dengue) e 1,69 (chikungunya).
 02_modelo.ipynb                 modelo, calibração, métricas e figuras
 simulacao_arbovirose_caceres.py mesmo conteúdo do notebook 02, como script
 monta_planilha.py               gera o XLSX e os CSV a partir dos dados brutos
-gera_notebooks.py               gera os dois notebooks (uso interno)
 
 csv/                            dados em formato versionável (fonte da verdade)
 dados_arboviroses_caceres.xlsx  os mesmos dados em planilha, 11 abas
