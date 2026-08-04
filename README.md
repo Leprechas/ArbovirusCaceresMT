@@ -5,7 +5,7 @@ Modelo SEIR–SEI para a co-circulação de dengue e chikungunya em **Cáceres �
 Dados, código e material de apoio do artigo submetido à revista
 *Biomatemática* (IMECC/Unicamp).
 
-Vale lembrar que tanto esse repositório, quanto o banco de dados e os códigos passaram por revisão ortográfica, gramatical, organizacional e de linha de raciocínio. (IA - Claude, modelo OPUS 5, Esforço = Alto)
+Vale lembrar que tanto esse repositório, quanto o banco de dados e os códigos passaram por revisão ortográfica, gramatical, organizacional e de linha de raciocínio feita por IA (IA - Claude, modelo OPUS 5, Esforço = Alto), entretanto, nenhuma IA foi utilizada para produzir códigos, analisar dados ou escrever o artigo!
 
 ---
 
